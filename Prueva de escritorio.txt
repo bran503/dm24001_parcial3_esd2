@@ -1,0 +1,80 @@
+FASE 1: Auditoría y Teoría Aplicada
+====================================
+
+Prueba de Escritorio: ISBNs: [10, 20, 30, 5, 2, 25]
+
+Paso 1: Insertar 10
+    10
+
+Paso 2: Insertar 20
+    10
+      \
+       20
+
+Paso 3: Insertar 30
+    10
+      \
+       20
+         \
+          30
+
+
+    >>> DESEQUILIBRIO en 10 (balance = -2)
+    *** SE APLICA ROTACIÓN IZQUIERDA EN 10 
+
+
+        20
+       /  \
+      10   30
+
+Paso 4: Insertar 5
+        20
+       /  \
+      10   30
+     /
+    5
+
+Paso 5: Insertar 2
+        20
+       /  \
+      10   30
+     /
+    5
+   /
+  2
+    >>> DESEQUILIBRIO en 10 (balance = +2)
+    *** SE APLICA ROTACIÓN DERECHA EN 10 
+
+        20
+       /  \
+      5    30
+     / \
+    2  10
+
+Paso 6: Insertar 25 (sin rotaciones)
+        20
+       /  \
+      5    30
+     / \   /
+    2  10 25
+
+ESTADO FINAL DEL ÁRBOL AVL:
+         [20]
+        /    \
+     [5]      [30]
+    /   \     /
+  [2]  [10] [25]
+
+Rotaciones identificadas
+Rotación Izquierda en nodo 10 (activada al insertar 30)
+Rotación Derecha en nodo 10 (activada al insertar 2)
+
+========================================
+
+por qué es necesario usar .take()
+
+En Rust, un valor solo puede tener un dueño, por lo que no se puede mover un Box directamente desde una referencia.
+Una asignación común intentaría leer y escribir la misma ubicación de memoria, violando las reglas del borrow checker.
+.take() reemplaza temporalmente el Option con None y extrae el valor con ownership limpio, evitando conflictos de préstamo.
+Esto permite desvincular nodos hijos, reasignar punteros y reconstruir el subárbol sin clonar datos ni generar errores de compilación.
+Al finalizar la rotación, la propiedad se transfiere de forma segura al nuevo nodo raíz, garantizando integridad y rendimiento.
